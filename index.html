@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Previews</title>
+<style>
+  body { margin: 0; padding: 40px 20px; background: #101216; color: #e8eaee; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; margin: 0 0 4px; }
+  p.sub { color: #9aa1ac; font-size: 14px; margin: 0 0 28px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 10px; position: relative; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:focus-visible::after { outline: 2px solid currentColor; outline-offset: 3px; }
+  a { color: #6ea8ff; text-decoration: none; font-size: 17px; }
+  a:hover { text-decoration: underline; }
+  li small { display: block; color: #9aa1ac; font-size: 13px; }
+  footer { margin-top: 34px; color: #939ba8; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Site Previews</h1>
+  <p class="sub">Seven static websites. Click a name to open it.</p>
+  <ul>
+    <li><a href="iflix/">iFLIX</a><small>Streaming dashboard</small></li>
+    <li><a href="raya-stream/">Raya Stream</a><small>Editorial streamer</small></li>
+    <li><a href="astral/">Astral</a><small>Cinema seat booking</small></li>
+    <li><a href="letterboxd/">Letterboxd</a><small>Film social showcase</small></li>
+    <li><a href="niva/">Niva</a><small>Media hub — Dark / Glass / Violet skins</small></li>
+    <li><a href="ps5/">PS5 Store</a><small>Console storefront</small></li>
+    <li><a href="anime-mobile/">AniStream</a><small>Anime catalog and release calendar</small></li>
+  </ul>
+  <footer>Static HTML/CSS/JS · served over a Cloudflare tunnel.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120908">
+  <title>Astral — Movie Sessions &amp; Tickets</title>
+  <meta name="description" content="Astral cinema — today’s feature, session schedule and tomorrow’s line-up. Book your seat in seconds.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23170b09'/%3E%3Cpath d='M16 4l3.3 8.7L28 16l-8.7 3.3L16 28l-3.3-8.7L4 16l8.7-3.3L16 4Z' fill='%23f5c52b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="logo" href="#" id="logoLink">Astral</a>
+      <button class="all-movies" id="allMoviesBtn" type="button" aria-label="All movies">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>
+        <span class="am-text">All movies</span>
+      </button>
+      <button class="loc-btn" id="locBtn" type="button" aria-haspopup="menu" aria-controls="locMenu" aria-expanded="false">
+        <span id="locText">Zhytomyr, Ukraine</span>
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="top-right">
+        <button class="account" id="accountBtn" type="button" aria-haspopup="menu" aria-controls="accountMenu" aria-expanded="false">
+          <span class="ava" aria-hidden="true">I</span>
+          <span class="acc-text"><strong id="accountName">Ivan</strong><small>Cinema fan</small></span>
+        </button>
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Search movies">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.8-3.8"/></svg>
+        </button>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="menuPanel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="loc-menu mini-menu" id="locMenu" role="menu" aria-labelledby="locBtn" hidden>
+      <button type="button" role="menuitem" data-city="Zhytomyr, Ukraine">Zhytomyr, Ukraine</button>
+      <button type="button" role="menuitem" data-city="Kyiv, Ukraine">Kyiv, Ukraine</button>
+      <button type="button" role="menuitem" data-city="Lviv, Ukraine">Lviv, Ukraine</button>
+      <button type="button" role="menuitem" data-city="Odesa, Ukraine">Odesa, Ukraine</button>
+    </div>
+
+    <div class="account-menu mini-menu" id="accountMenu" role="menu" aria-labelledby="accountBtn" hidden>
+      <p class="mm-title" role="presentation">Ivan Petrenko</p>
+      <button type="button" role="menuitem" data-account-act="bookings">My bookings</button>
+      <button type="button" role="menuitem" data-account-act="loyalty">Astral loyalty · 240 pts</button>
+      <button type="button" role="menuitem" data-account-act="signout">Sign out (demo)</button>
+    </div>
+
+    <div class="menu-panel" id="menuPanel" aria-hidden="true" inert>
+      <div class="mp-head">
+        <span class="logo">Astral</span>
+        <button class="icon-btn" id="menuClose" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="mp-nav" aria-label="Site navigation">
+        <button type="button" data-section="Home">Home <span>Now showing</span></button>
+        <button type="button" data-section="Sessions">Sessions <span>Today’s schedule</span></button>
+        <button type="button" data-section="Tomorrow">Tomorrow <span>Coming up</span></button>
+        <button type="button" data-section="Offers">Offers <span>Student Tuesdays −30%</span></button>
+        <button type="button" data-section="About">About Astral <span>Zhytomyr · IMAX</span></button>
+      </nav>
+      <div class="mp-city">
+        <p class="mm-title">Cinema</p>
+        <div class="mp-cities" role="group" aria-label="Choose cinema">
+          <button type="button" data-city="Zhytomyr, Ukraine" class="is-current">Zhytomyr, Ukraine</button>
+          <button type="button" data-city="Kyiv, Ukraine">Kyiv, Ukraine</button>
+          <button type="button" data-city="Lviv, Ukraine">Lviv, Ukraine</button>
+          <button type="button" data-city="Odesa, Ukraine">Odesa, Ukraine</button>
+        </div>
+      </div>
+      <p class="mp-foot">Astral Cinema · 12 Soborna St, Zhytomyr · Open 09:00 – 01:00</p>
+    </div>
+
+    <main class="hero-grid">
+      <section class="today" aria-labelledby="movieTitle">
+        <p class="label"><i aria-hidden="true"></i>Today</p>
+        <div class="title-row">
+          <span class="day" id="dayNum" aria-hidden="true">02</span>
+          <h1 id="movieTitle">Kong: Skull Island</h1>
+        </div>
+        <div class="meta-row">
+          <span class="stars" id="stars" role="img" aria-label="Rating"></span>
+          <span class="genre">Genre: <span id="genreText">Action, Adventure, Fantasy</span></span>
+          <span class="tag" id="durTag">103 min</span>
+          <span class="tag" id="rateTag">PG-13</span>
+        </div>
+        <p class="sched-label">Session schedule:</p>
+        <div class="times" id="times" role="group" aria-label="Choose a session time"></div>
+        <div class="cta-row">
+          <button class="book-btn" id="bookBtn" type="button">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8Z"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg>
+            Book a session
+          </button>
+          <button class="more-btn" id="moreBtn" type="button">
+            More
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="tomorrow" aria-labelledby="tomorrowLabel">
+        <p class="label" id="tomorrowLabel"><i aria-hidden="true"></i>Tomorrow</p>
+        <div class="poster-wrap">
+          <div class="arrows">
+            <button type="button" id="prevBtn" aria-label="Previous movies">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" id="nextBtn" aria-label="More movies">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="poster-rail" id="posterRail" role="group" aria-label="Tomorrow’s movies"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Search overlay -->
+    <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="Search movies" hidden>
+      <div class="so-head">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search movies, genres, dates…" autocomplete="off" aria-label="Search movies" aria-controls="searchList" />
+        <button class="icon-btn" id="searchClose" type="button" aria-label="Close search">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="so-results" id="searchList" role="group" aria-label="Search results"></div>
+    </div>
+  </div>
+
+  <!-- All movies -->
+  <dialog class="sheet-dialog" id="moviesDialog" aria-labelledby="moviesDialogTitle">
+    <div class="sheet-card wide">
+      <button class="sheet-close icon-btn" data-close="moviesDialog" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="eyebrow">Now showing &amp; coming soon</p>
+      <h2 id="moviesDialogTitle">All movies</h2>
+      <div class="movie-grid" id="movieGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- Movie details -->
+  <dialog class="sheet-dialog" id="detailsDialog" aria-labelledby="detailsTitle">
+    <div class="sheet-card wide details-card">
+      <button class="sheet-close icon-btn" data-close="detailsDialog" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="details-art" id="detailsArt"></div>
+      <div class="details-body">
+        <p class="eyebrow" id="detailsDate">Tomorrow · 04</p>
+        <h2 id="detailsTitle">Fury</h2>
+        <p class="details-meta" id="detailsMeta"></p>
+        <p class="details-desc" id="detailsDesc"></p>
+        <div class="details-actions">
+          <button class="book-btn" id="detailsBook" type="button">Book a session</button>
+          <button class="more-btn" id="detailsCloseBtn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Booking -->
+  <dialog class="sheet-dialog" id="bookingDialog" aria-labelledby="bookingTitle">
+    <div class="sheet-card booking-card">
+      <button class="sheet-close icon-btn" data-close="bookingDialog" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div id="bookingForm">
+        <p class="eyebrow">Astral · IMAX Hall</p>
+        <h2 id="bookingTitle">Book a session</h2>
+        <p class="bk-note">Demo booking — seats are simulated and no payment is taken.</p>
+        <div class="booking-movie">
+          <img id="bookingPoster" src="assets/img/kong.jpg" alt="" />
+          <div>
+            <strong id="bookingMovie">Kong: Skull Island</strong>
+            <small id="bookingWhen">Today · 20:50 · 103 min</small>
+          </div>
+        </div>
+
+        <div class="bk-section">
+          <p class="bk-label">Showtime</p>
+          <div class="times booking-times" id="bookingTimes" role="group" aria-label="Showtime"></div>
+        </div>
+
+        <div class="bk-section">
+          <div class="bk-label-row">
+            <p class="bk-label">Choose seats</p>
+            <span class="legend"><i class="free"></i>Free <i class="sel"></i>Selected <i class="occ"></i>Taken</span>
+          </div>
+          <div class="screen-line"><span>SCREEN</span></div>
+          <div class="seat-map" id="seatMap" role="group" aria-label="Seat map"></div>
+        </div>
+
+        <div class="bk-footer">
+          <div class="bk-total">
+            <small id="seatSummary">No seats selected</small>
+            <strong id="totalPrice">$0</strong>
+          </div>
+          <button class="book-btn" id="confirmBtn" type="button">Confirm booking</button>
+        </div>
+      </div>
+
+      <div id="bookingSuccess" class="booking-success" hidden>
+        <div class="success-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>
+        </div>
+        <p class="eyebrow">Booking confirmed</p>
+        <h2 id="successTitle">You’re going to the movies!</h2>
+        <p class="success-line" id="successLine"></p>
+        <p class="bk-note">Demo booking — your ticket is saved in this browser only.</p>
+        <div class="ticket" id="ticket">
+          <div class="ticket-main">
+            <span class="t-label">ASTRAL · IMAX</span>
+            <strong id="ticketMovie">Kong: Skull Island</strong>
+            <span id="ticketWhen">Today · 20:50</span>
+            <span id="ticketSeats">Row D · Seats 4, 5</span>
+          </div>
+          <div class="ticket-code">
+            <span class="t-label">BOOKING CODE</span>
+            <strong id="ticketCode">AST-7K2Q</strong>
+          </div>
+        </div>
+        <div class="details-actions">
+          <button class="book-btn" id="successDone" type="button">Done</button>
+          <button class="more-btn" id="successAgain" type="button">Book another</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Info panel (bookings / loyalty / sessions / offers / about / sign out) -->
+  <dialog class="sheet-dialog" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="sheet-card">
+      <button class="sheet-close icon-btn" data-close="infoDialog" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="eyebrow" id="infoKicker">Astral</p>
+      <h2 id="infoTitle"></h2>
+      <div id="infoBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

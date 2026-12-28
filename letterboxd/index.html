@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Letterboxd — Social Movie App</title>
+  <meta name="description" content="A movie social app concept — track films, follow friends, rate and review everything you watch.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Ccircle cx='10.5' cy='18' r='4.6' fill='%23ff8000'/%3E%3Ccircle cx='16' cy='18' r='4.6' fill='%2300e054'/%3E%3Ccircle cx='21.5' cy='18' r='4.6' fill='%2340bcf0'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <main class="showcase" id="showcase">
+    <!-- ============ LEFT PHONE: HOME ============ -->
+    <section class="phone phone-home" id="phoneHome" aria-label="Letterboxd home feed">
+      <div class="phone-btn btn-action" aria-hidden="true"></div>
+      <div class="phone-btn btn-vol1" aria-hidden="true"></div>
+      <div class="phone-btn btn-vol2" aria-hidden="true"></div>
+      <div class="phone-btn btn-power" aria-hidden="true"></div>
+      <div class="screen screen-home" id="screenHome">
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="status-bar" aria-hidden="true">
+          <span class="sb-time">9:41</span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="4.6" y="5.6" width="3" height="6.4" rx="0.8"/><rect x="9.2" y="3" width="3" height="9" rx="0.8"/><rect x="13.8" y="0" width="3" height="12" rx="0.8"/></svg>
+            <svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0M6.5 9.6a2.3 2.3 0 0 1 3 0"/></svg>
+            <svg viewBox="0 0 26 12" width="24" height="11" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.4" y="2.4" width="16.5" height="7.2" rx="1.7" fill="currentColor"/><path d="M23.2 4.4v3.2c1-.3 1.4-.8 1.4-1.6s-.4-1.3-1.4-1.6Z" fill="currentColor" opacity=".6"/></svg>
+          </span>
+        </div>
+
+        <div class="app-scroll" id="homeScroll">
+          <!-- HERO -->
+          <section class="home-hero" aria-label="Featured film: Marty Supreme">
+            <h1 class="visually-hidden">Letterboxd home feed</h1>
+            <img class="hero-img" src="assets/img/hero.jpg" alt="Marty Supreme — Letterboxd" />
+            <div class="hero-shade" aria-hidden="true"></div>
+            <div class="hero-pills">
+              <span class="mini-pill">Popular this week</span>
+              <span class="mini-pill">Rated by
+                <span class="avatar-stack" aria-hidden="true"><img src="assets/img/av1.jpg" alt=""><img src="assets/img/av2.jpg" alt=""><img src="assets/img/av3.jpg" alt=""></span>
+              </span>
+            </div>
+          </section>
+
+          <!-- ACTIONS -->
+          <div class="home-actions">
+            <button class="watch-btn" id="watchlistBtn" type="button" aria-pressed="false">
+              <svg class="ic-plus" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+              <svg class="ic-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              <span id="watchlistLabel">Add to watchlist</span>
+            </button>
+            <button class="reviews-btn" id="reviewsBtn" type="button">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5V12h5v5.5a1.5 1.5 0 0 1-1.5 1.5h-9"/><path d="M4 5.5v10A2.5 2.5 0 0 0 6.5 18h9"/><path d="M16 12h5"/></svg>
+              Reviews
+            </button>
+          </div>
+
+          <!-- TABS -->
+          <div class="feed-tabs" role="tablist" aria-label="Feed filters">
+            <button type="button" role="tab" id="tab-today" class="tab is-active" data-tab="today" aria-selected="true" aria-controls="panel-today" tabindex="0">Today</button>
+            <button type="button" role="tab" id="tab-reviews" class="tab" data-tab="reviews" aria-selected="false" aria-controls="panel-reviews" tabindex="-1">Reviews</button>
+            <button type="button" role="tab" id="tab-lists" class="tab" data-tab="lists" aria-selected="false" aria-controls="panel-lists" tabindex="-1">Lists</button>
+            <button type="button" role="tab" id="tab-journal" class="tab" data-tab="journal" aria-selected="false" aria-controls="panel-journal" tabindex="-1">Journal</button>
+          </div>
+
+          <!-- TODAY PANEL -->
+          <div class="tab-panel" id="panel-today" data-panel="today" role="tabpanel" aria-labelledby="tab-today" tabindex="0">
+            <section class="friends-card" aria-label="Friend's box">
+              <div class="friends-row" id="friendsRow"></div>
+              <div class="friends-foot">
+                <span class="friends-label">Friend's box</span>
+                <div class="friends-actions">
+                  <button class="round-btn" id="friendsMoreBtn" type="button" aria-label="Friend’s box options">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+                  </button>
+                  <button class="mini-btn" id="friendsSeeAll" type="button">See all</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="popular-card" aria-label="Popular this week: Beating Hearts">
+              <button class="popular-poster" id="beatingPosterBtn" type="button" aria-label="Open Beating Hearts">
+                <img src="assets/img/beating.jpg" alt="Beating Hearts poster" />
+              </button>
+              <div class="popular-info">
+                <span class="popular-kicker">Popular this week</span>
+                <button class="popular-title" id="beatingTitleBtn" type="button">Beating Hearts</button>
+                <div class="rating-track" aria-hidden="true">
+                  <span class="rating-bubble">4</span>
+                </div>
+                <small class="popular-sub">Average rating <span>· 2.1K ratings</span></small>
+              </div>
+            </section>
+
+            <section class="week-strip" aria-label="New from friends">
+              <div class="strip-head">
+                <h2>New from friends</h2>
+                <button class="mini-btn" id="stripSeeAll" type="button">See all</button>
+              </div>
+              <div class="strip-rail" id="stripRail"></div>
+            </section>
+          </div>
+
+          <!-- OTHER TAB PANELS (built by JS) -->
+          <div class="tab-panel" id="panel-reviews" data-panel="reviews" role="tabpanel" aria-labelledby="tab-reviews" tabindex="0" hidden></div>
+          <div class="tab-panel" id="panel-lists" data-panel="lists" role="tabpanel" aria-labelledby="tab-lists" tabindex="0" hidden></div>
+          <div class="tab-panel" id="panel-journal" data-panel="journal" role="tabpanel" aria-labelledby="tab-journal" tabindex="0" hidden></div>
+
+          <div class="scroll-spacer"></div>
+        </div>
+
+        <!-- SEARCH OVERLAY (inside home screen) -->
+        <div class="search-layer" id="searchLayer" hidden>
+          <div class="search-head">
+            <button class="round-btn" id="searchBack" type="button" aria-label="Close search">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <label class="search-field">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Search films…" autocomplete="off" aria-label="Search films" />
+            </label>
+          </div>
+          <div class="search-chips" id="searchChips"></div>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <!-- BOTTOM TAB BAR -->
+        <nav class="tabbar" aria-label="Main navigation">
+          <button type="button" class="tabbar-item is-active" data-nav="home" aria-label="Home" aria-current="page">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg>
+            <span>Home</span>
+          </button>
+          <button type="button" class="tabbar-item" data-nav="search" aria-label="Search">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <span>Search</span>
+          </button>
+          <button type="button" class="tabbar-plus" data-nav="log" aria-label="Log a film">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+          <button type="button" class="tabbar-item" data-nav="activity" aria-label="Activity">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 6 2.5 8H3.5c0-2 2.5-2 2.5-8Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <span>Activity</span>
+          </button>
+          <button type="button" class="tabbar-item" data-nav="profile" aria-label="My box">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="10" r="2.6"/><path d="M7.5 18a4.5 4.5 0 0 1 9 0"/></svg>
+            <span>My box</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT PHONE: PROFILE ============ -->
+    <section class="phone phone-profile" id="phoneProfile" aria-label="sarah.lg’s profile">
+      <div class="phone-btn btn-action" aria-hidden="true"></div>
+      <div class="phone-btn btn-vol1" aria-hidden="true"></div>
+      <div class="phone-btn btn-vol2" aria-hidden="true"></div>
+      <div class="phone-btn btn-power" aria-hidden="true"></div>
+      <div class="screen screen-profile" id="screenProfile">
+        <div class="profile-bg" aria-hidden="true" id="profileBg"></div>
+        <div class="profile-bg-shade" aria-hidden="true"></div>
+        <div class="dynamic-island" aria-hidden="true"></div>
+        <div class="status-bar" aria-hidden="true">
+          <span class="sb-time">9:41</span>
+          <span class="sb-icons">
+            <svg viewBox="0 0 18 12" width="17" height="11" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="0.8"/><rect x="4.6" y="5.6" width="3" height="6.4" rx="0.8"/><rect x="9.2" y="3" width="3" height="9" rx="0.8"/><rect x="13.8" y="0" width="3" height="12" rx="0.8"/></svg>
+            <svg viewBox="0 0 16 12" width="15" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0M6.5 9.6a2.3 2.3 0 0 1 3 0"/></svg>
+            <svg viewBox="0 0 26 12" width="24" height="11" fill="none"><rect x="0.7" y="0.7" width="21" height="10.6" rx="3.2" stroke="currentColor" stroke-width="1.1" opacity=".5"/><rect x="2.4" y="2.4" width="16.5" height="7.2" rx="1.7" fill="currentColor"/><path d="M23.2 4.4v3.2c1-.3 1.4-.8 1.4-1.6s-.4-1.3-1.4-1.6Z" fill="currentColor" opacity=".6"/></svg>
+          </span>
+        </div>
+
+        <div class="profile-scroll" id="profileScroll">
+          <header class="profile-top">
+            <button class="round-btn glass-btn" id="profileBack" type="button" aria-label="Back to home">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <span class="profile-top-title">sarah.lg’s box</span>
+            <span class="profile-top-spacer" aria-hidden="true"></span>
+          </header>
+
+          <div class="profile-box">
+            <div class="box-frame">
+              <div class="box-art"><img src="assets/img/avatar.jpg" alt="sarah.lg avatar" /></div>
+            </div>
+            <span class="box-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 10 7l3 7 2.5-4L19 19"/></svg>
+            </span>
+          </div>
+
+          <h2 class="profile-name">sarah.lg</h2>
+          <p class="profile-bio">I love getting into trouble</p>
+          <span class="muted-tag" id="mutedTag" hidden>Muted — hidden from your feed</span>
+
+          <div class="profile-stats">
+            <button class="stat-pill" id="statTop" type="button">Top 19.9%</button>
+            <button class="stat-pill" id="statFriends" type="button">12 Friends
+              <span class="stat-avatars" aria-hidden="true"><img src="assets/img/av1.jpg" alt=""><img src="assets/img/av2.jpg" alt=""><img src="assets/img/av3.jpg" alt=""></span>
+            </button>
+            <button class="stat-pill stat-pro" id="statPro" type="button"><span class="pro-dot" aria-hidden="true"></span>PRO</button>
+          </div>
+
+          <div class="profile-actions">
+            <button class="follow-btn is-on" id="followBtn" type="button" aria-pressed="true">
+              <svg class="ic-check" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+              <svg class="ic-plus" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              <span id="followLabel">Following</span>
+            </button>
+            <button class="round-btn glass-btn" id="profileMore" type="button" aria-label="Profile options">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+            </button>
+          </div>
+
+          <section class="profile-section" aria-labelledby="favoritesTitle">
+            <h2 class="section-title" id="favoritesTitle">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="m12 3 2.7 5.9 6.3.8-4.7 4.4 1.3 6.2L12 17.1 6.4 20.3l1.3-6.2L3 9.7l6.3-.8L12 3Z"/></svg>
+              Favorites
+            </h2>
+            <div class="favorites-card">
+              <div class="favorites-row" id="favoritesRow"></div>
+            </div>
+          </section>
+
+          <section class="profile-section" aria-labelledby="activityTitle">
+            <div class="section-head-row">
+              <h2 class="section-title" id="activityTitle">Recent activity</h2>
+              <button class="mini-btn" id="profileSeeAll" type="button">See all</button>
+            </div>
+            <div class="recent-card" id="recentCard">
+              <button class="recent-poster" id="recentPosterBtn" type="button" aria-label="Open John Wick 3">
+                <img src="assets/img/jw.jpg" alt="John Wick 3 poster" />
+              </button>
+              <div class="recent-info">
+                <span class="recent-kicker">Latest rating</span>
+                <button class="recent-title" id="recentTitleBtn" type="button">John Wick 3</button>
+                <div class="recent-stars" role="img" aria-label="Rated 4 out of 5 stars">
+                  <span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span aria-hidden="true">★</span><span class="off" aria-hidden="true">★</span>
+                </div>
+              </div>
+              <span class="recent-bubble" aria-hidden="true">4</span>
+            </div>
+            <div class="profile-extra" id="profileExtra"></div>
+          </section>
+          <div class="scroll-spacer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

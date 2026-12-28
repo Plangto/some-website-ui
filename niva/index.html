@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060814">
+  <title>Niva — Next-Generation Media Experience</title>
+  <meta name="description" content="Niva is a stunning next-generation streaming dashboard — discover, watch, customize and download your favourite movies, series and anime, in three skins: Dark, Glass and Violet.">
+  <script>
+    /* apply the saved skin before first paint so the page never flashes the wrong theme */
+    (function () {
+      try {
+        var s = localStorage.getItem('niva-skin');
+        document.documentElement.dataset.theme = (s === 'glass' || s === 'violet') ? s : 'dark';
+      } catch (e) { document.documentElement.dataset.theme = 'dark'; }
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%230b0f21'/%3E%3Cpath d='M11 7l13 9-13 9V7Z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#niva">Skip to main content</a>
+  <main class="niva" id="niva" tabindex="-1">
+    <div class="grid">
+
+      <!-- ============ ROW 1 ============ -->
+      <div class="row row-1">
+        <!-- HERO CARD -->
+        <section class="card hero-card" aria-label="Home">
+          <aside class="side" aria-label="Sidebar">
+            <a class="brand" href="#" id="brandLink" aria-label="Niva home">
+              <span class="brand-tri" aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7 4.5v15l13-7.5L7 4.5Z"/></svg></span>
+              <span>Niva</span>
+            </a>
+            <div class="skin-switch" role="group" aria-label="Skin">
+              <button type="button" class="ss-opt is-active" data-skin="dark" aria-pressed="true" title="Dark skin">Dark</button>
+              <button type="button" class="ss-opt" data-skin="glass" aria-pressed="false" title="Glass skin">Glass</button>
+              <button type="button" class="ss-opt" data-skin="violet" aria-pressed="false" title="Violet skin">Violet</button>
+            </div>
+            <nav class="side-nav" aria-label="Main">
+              <button type="button" class="side-link is-active" data-nav="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1v-9.5Z"/></svg><span>Home</span></button>
+              <button type="button" class="side-link" data-nav="discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Discover</span></button>
+              <button type="button" class="side-link" data-nav="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3-1 3 15-3 1z"/></svg><span>Library</span></button>
+              <button type="button" class="side-link" data-nav="downloads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19h14"/></svg><span>Downloads</span></button>
+              <button type="button" class="side-link" data-nav="anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2"/></svg><span>Anime</span></button>
+              <button type="button" class="side-link" data-nav="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+              <button type="button" class="side-link" data-nav="profiles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Profiles</span></button>
+              <button type="button" class="side-link" data-nav="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><span>Settings</span></button>
+            </nav>
+            <button class="side-avatar" type="button" aria-label="Account" data-toast="Signed in as Alex"><img src="assets/img/avatar-user.jpg" alt="" /></button>
+          </aside>
+
+          <div class="hero-main">
+            <img class="hero-art" src="assets/img/hero.jpg" alt="" />
+            <div class="hero-shade" aria-hidden="true"></div>
+
+            <div class="hero-top">
+              <button class="search-pill" id="searchOpen" type="button" aria-label="Search movies, series, anime">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <span>Search movies, series, anime...</span>
+                <kbd>/</kbd>
+              </button>
+              <div class="hero-icons">
+                <button class="hd-icon" type="button" data-toast="No new notifications" aria-label="Notifications"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg><i class="hd-dot" aria-hidden="true"></i></button>
+                <button class="hd-icon" type="button" data-toast="Niva Beam — cast to TV ready" aria-label="Cast"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg></button>
+                <button class="hd-icon hd-avatar" type="button" data-toast="Signed in as Alex" aria-label="Account"><img src="assets/img/avatar-user.jpg" alt="" /></button>
+              </div>
+            </div>
+
+            <div class="hero-copy">
+              <div class="badge-row"><span>Ultra HD</span><span>Dolby Vision</span><span>16+</span></div>
+              <h1>Your Next<br /><em>Adventure</em> Awaits</h1>
+              <p>Discover. Watch. Enjoy.</p>
+              <div class="hero-actions">
+                <button class="btn-primary" type="button" data-watch="The Last Horizon|S1 · E1 · 47 min|assets/img/player.jpg"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>Play Now</button>
+                <button class="btn-ghost" type="button" data-info="next-adv"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01" stroke-linecap="round"/></svg>More Info</button>
+              </div>
+              <div class="hero-dots" id="heroDots" role="group" aria-label="Hero slides"></div>
+            </div>
+
+            <div class="reco">
+              <div class="reco-head">
+                <h2>Recommended for You</h2>
+                <button class="see-all" type="button" data-all="recommended">See All <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="poster-rail" id="recoRail"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DETAIL CARD -->
+        <section class="card detail-card" id="detailCard" aria-label="The Last Horizon">
+          <img class="detail-art" src="assets/img/detail-art.jpg" alt="" />
+          <div class="detail-shade" aria-hidden="true"></div>
+          <div class="detail-content">
+            <button class="round-arrow" type="button" data-toast="Back to Discover" aria-label="Back">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <h2>The Last Horizon</h2>
+            <div class="detail-meta">
+              <span class="gold">★ 8.8/10</span>
+              <span class="dmeta"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4Z"/></svg>98% Match</span>
+              <span class="mini-badge">2D</span><span class="mini-badge">4K</span>
+            </div>
+            <div class="tag-row"><span>Action</span><span>Adventure</span><span>Fantasy</span></div>
+            <p class="detail-desc">In a world on the brink of collapse, a lone hero embarks on a journey to save what remains.</p>
+            <div class="detail-actions">
+              <button class="btn-primary sm" type="button" data-watch="The Last Horizon|S1 · E1 · 47 min|assets/img/player.jpg"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>Play</button>
+              <button class="btn-dark sm" type="button" data-download="The Last Horizon"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19h14"/></svg><span>Download</span></button>
+              <button class="btn-dark sm" type="button" id="addListBtn" aria-pressed="false"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Add to List</span></button>
+              <button class="btn-dark icon-only" type="button" data-all="recommended" aria-label="More like this"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+            </div>
+            <div class="detail-tabs" role="group" aria-label="The Last Horizon sections">
+              <button type="button" class="is-active" data-dtab="overview" aria-pressed="true">Overview</button>
+              <button type="button" data-dtab="trailers" aria-pressed="false">Trailers</button>
+              <button type="button" data-dtab="cast" aria-pressed="false">Cast &amp; Crew</button>
+              <button type="button" data-dtab="similar" aria-pressed="false">Similar</button>
+            </div>
+            <div class="thumb-row" id="detailThumbs"></div>
+          </div>
+
+          <aside class="parents" aria-label="Parents guide">
+            <p class="parents-title"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/></svg> Parents Guide</p>
+            <span class="safe-pill"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg> Safe for teens</span>
+            <ul class="pg-list" id="parentsList">
+              <li><i class="lv moderate"></i>Violence <b class="moderate">Moderate</b></li>
+              <li><i class="lv mild"></i>Language <b class="mild">Mild</b></li>
+              <li><i class="lv none"></i>Nudity <b class="none">None</b></li>
+              <li><i class="lv mild"></i>Substance <b class="mild">Mild</b></li>
+              <li><i class="lv moderate"></i>Frightening <b class="moderate">Moderate</b></li>
+            </ul>
+            <p class="pg-extra" id="parentsExtra" hidden>Fantasy action violence, peril and thematic elements. Recommended for ages 13+ with parental guidance.</p>
+            <button class="pg-more" id="parentsMore" type="button" aria-expanded="false">Show Details <span aria-hidden="true">⌄</span></button>
+          </aside>
+        </section>
+      </div>
+
+      <!-- ============ ROW 2 ============ -->
+      <div class="row row-2">
+        <!-- PLAYER -->
+        <section class="card player-card" id="playerCard" aria-label="Now playing: The Last Horizon">
+          <div class="player-head">
+            <span class="player-title"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>The Last Horizon <i>•</i> S1 E1</span>
+            <div class="player-tools">
+              <button type="button" id="pCast" aria-label="Cast" data-toast="Casting to Living Room TV"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg></button>
+              <button type="button" id="pSettings" aria-label="Player settings" data-toast="Quality: 4K · Dolby Atmos"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
+              <button type="button" id="pFull" aria-label="Fullscreen"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg></button>
+            </div>
+          </div>
+          <div class="player-center">
+            <button type="button" class="skip" id="pBack10" aria-label="Rewind 10 seconds"><span>10</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg></button>
+            <button type="button" class="player-big" id="pPlay" aria-label="Pause">
+              <svg class="ic-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <button type="button" class="skip" id="pFwd10" aria-label="Forward 10 seconds"><span>10</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4.5h-4.5"/></svg></button>
+          </div>
+          <div class="player-foot">
+            <div class="p-timeline">
+              <span id="pCurrent">12:24</span>
+              <div class="p-track" id="pTrack" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="26"><span class="p-fill" id="pFill"></span><i class="p-knob" id="pKnob"></i></div>
+              <span>47:32</span>
+            </div>
+            <div class="p-controls">
+              <button type="button" id="pPauseMini" aria-label="Play or pause"><svg class="ic-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <button type="button" id="pMute" aria-label="Mute"><svg class="ic-vol" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg><svg class="ic-muted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg></button>
+              <span class="p-spacer"></span>
+              <button type="button" id="pCC" class="pill-cc" aria-label="Toggle subtitles" aria-pressed="false">CC</button>
+              <button type="button" id="pSpeed" aria-label="Playback speed">1x</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- APPEARANCE STUDIO -->
+        <section class="card studio-card" id="studioCard" aria-label="Appearance Studio">
+          <header class="card-head">
+            <span class="head-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.5-1-1.7-1-3 0-1.2 1-1.7 2.2-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span>
+            <div><h2>Appearance Studio</h2><p>Make Niva truly yours</p></div>
+          </header>
+          <div class="studio-body">
+            <nav class="studio-nav" aria-label="Studio sections">
+              <button type="button" class="is-active" data-studio-nav="appearance" aria-pressed="true"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16V4Z" fill="currentColor" stroke="none"/></svg>Appearance</button>
+              <button type="button" data-studio-nav="playback"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5-4-2.5Z" fill="currentColor" stroke="none"/></svg>Playback</button>
+              <button type="button" data-studio-nav="profiles"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>Profiles</button>
+              <button type="button" data-studio-nav="downloads"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/></svg>Downloads</button>
+              <button type="button" data-studio-nav="notifications"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/></svg>Notifications</button>
+              <button type="button" data-studio-nav="advanced"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>Advanced</button>
+            </nav>
+            <div class="studio-center">
+              <div class="studio-panel" data-spanel="appearance">
+                <p class="mini-label">Theme</p>
+                <div class="theme-row" id="themeRow" role="group" aria-label="Theme">
+                  <button type="button" class="theme-opt" data-theme="Midnight" aria-pressed="false"><span class="to-art"><img src="assets/img/theme-midnight.jpg" alt="" /></span><span class="to-name">Midnight</span></button>
+                  <button type="button" class="theme-opt" data-theme="Noir" aria-pressed="false"><span class="to-art"><img src="assets/img/theme-noir.jpg" alt="" /></span><span class="to-name">Noir</span></button>
+                  <button type="button" class="theme-opt is-active" data-theme="Aurora" aria-pressed="true"><span class="to-art"><img src="assets/img/theme-aurora.jpg" alt="" /></span><span class="to-name">Aurora</span></button>
+                  <button type="button" class="theme-opt" data-theme="Sunset" aria-pressed="false"><span class="to-art"><img src="assets/img/theme-sunset.jpg" alt="" /></span><span class="to-name">Sunset</span></button>
+                </div>
+                <p class="mini-label">Accent Color</p>
+                <div class="accent-row" id="accentRow" role="group" aria-label="Accent colour">
+                  <button type="button" class="accent is-active" data-accent="#8b5cf6" data-accent-name="Violet" style="--c:#8b5cf6" aria-label="Violet" aria-pressed="true"></button>
+                  <button type="button" class="accent" data-accent="#3b82f6" data-accent-name="Blue" style="--c:#3b82f6" aria-label="Blue" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#22d3ee" data-accent-name="Cyan" style="--c:#22d3ee" aria-label="Cyan" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#22c55e" data-accent-name="Green" style="--c:#22c55e" aria-label="Green" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#f59e0b" data-accent-name="Amber" style="--c:#f59e0b" aria-label="Amber" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#fb923c" data-accent-name="Orange" style="--c:#fb923c" aria-label="Orange" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#ec4899" data-accent-name="Pink" style="--c:#ec4899" aria-label="Pink" aria-pressed="false"></button>
+                  <button type="button" class="accent" data-accent="#d946ef" data-accent-name="Magenta" style="--c:#d946ef" aria-label="Magenta" aria-pressed="false"></button>
+                </div>
+                <p class="mini-label">Background Style</p>
+                <div class="style-row" role="group" aria-label="Background style">
+                  <button type="button" class="style-opt is-active" data-style="Dynamic" aria-pressed="true"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16V4Z" fill="currentColor" stroke="none"/></svg>Dynamic</button>
+                  <button type="button" class="style-opt" data-style="Still" aria-pressed="false"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>Still</button>
+                  <button type="button" class="style-reset" id="resetStyle">Reset to Default</button>
+                </div>
+              </div>
+              <div class="studio-panel" data-spanel="playback" hidden></div>
+              <div class="studio-panel" data-spanel="profiles" hidden></div>
+              <div class="studio-panel" data-spanel="downloads" hidden></div>
+              <div class="studio-panel" data-spanel="notifications" hidden></div>
+              <div class="studio-panel" data-spanel="advanced" hidden></div>
+            </div>
+            <div class="studio-preview">
+              <p class="mini-label">Live Preview</p>
+              <div class="preview-frame"><img src="assets/img/live-preview.jpg" alt="Live preview of the Niva interface" /></div>
+            </div>
+          </div>
+          <div class="studio-foot">
+            <button type="button" class="apply-btn" id="applyTheme">Apply Changes</button>
+          </div>
+        </section>
+
+        <!-- PROFILES -->
+        <section class="card profiles-card" id="profilesCard" aria-label="Profiles">
+          <header class="card-head">
+            <span class="head-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M16 14.2a4.7 4.7 0 0 1 5 4.8"/></svg></span>
+            <div><h2>Profiles</h2><p>Manage your household profiles</p></div>
+          </header>
+          <div class="profile-row" id="profileRow" role="group" aria-label="Household profiles"></div>
+          <div class="profile-settings">
+            <p class="mini-label">Profile Settings</p>
+            <div class="ps-btns">
+              <button type="button" data-profile-setting="Content Restrictions"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Content Restrictions</button>
+              <button type="button" data-profile-setting="Set PIN"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Set PIN</button>
+              <button type="button" data-profile-setting="Avatar"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="3"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Avatar</button>
+              <button type="button" data-profile-setting="Preferences"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>Preferences</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ============ ROW 3 ============ -->
+      <div class="row row-3">
+        <!-- ANIME -->
+        <section class="card anime-card" id="animeCard" aria-label="Anime">
+          <div class="anime-left">
+            <div class="anime-head">
+              <span class="cat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M4 9 2.2 3.8 7.4 6A9.5 9.5 0 0 1 12 5c1.6 0 3.1.3 4.6 1l5.2-2.2L20 9c1.2 1.4 2 3.2 2 5.2C22 18.5 17.5 22 12 22S2 18.5 2 14.2c0-2 .8-3.8 2-5.2Z"/><circle cx="8.6" cy="13.5" r="1.5" fill="#0c1124"/><circle cx="15.4" cy="13.5" r="1.5" fill="#0c1124"/></svg></span>
+              <h2>Anime</h2>
+            </div>
+            <div class="anime-tabs" role="group" aria-label="Anime categories">
+              <button type="button" class="is-active" data-atab="Popular" aria-pressed="true">Popular</button>
+              <button type="button" data-atab="Upcoming" aria-pressed="false">Upcoming</button>
+              <button type="button" data-atab="TV Series" aria-pressed="false">TV Series</button>
+              <button type="button" data-atab="Movies" aria-pressed="false">Movies</button>
+            </div>
+          </div>
+          <div class="anime-main">
+            <button class="see-all anime-see" type="button" data-all="anime">See All <span aria-hidden="true">→</span></button>
+            <div class="anime-rail" id="animeRail"></div>
+          </div>
+        </section>
+
+        <!-- DOWNLOADS -->
+        <section class="card downloads-card" id="downloadsCard" aria-label="Downloads">
+          <header class="dl-head">
+            <div class="card-head">
+              <span class="head-ico"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19h14"/></svg></span>
+              <div><h2>Downloads</h2></div>
+            </div>
+          </header>
+          <div class="dl-tabs" role="group" aria-label="Download filters">
+            <button type="button" class="is-active" data-dltab="All" aria-pressed="true">All</button>
+            <button type="button" data-dltab="Active" aria-pressed="false">Active</button>
+            <button type="button" data-dltab="Completed" aria-pressed="false">Completed</button>
+          </div>
+          <div class="dl-list" id="dlList"></div>
+        </section>
+
+        <!-- PROMO -->
+        <section class="card promo-card" id="promoCard" aria-label="One Experience. Every Device.">
+          <img class="promo-devices" src="assets/img/devices.jpg" alt="Niva on laptop, tablet and phone" />
+          <div class="promo-copy">
+            <h2>One Experience.<br /><em>Every Device.</em></h2>
+            <p>Phone. Tablet. Desktop.<br />TV. And More.</p>
+            <button type="button" class="promo-brand" id="promoBrand" aria-label="About Niva">
+              <span class="brand-tri" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 4.5v15l13-7.5L7 4.5Z"/></svg></span>
+              <span>Niva</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Search overlay -->
+  <div class="search-overlay" id="searchOverlay" hidden>
+    <div class="so-panel" role="dialog" aria-modal="true" aria-label="Search Niva">
+      <div class="so-head">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Search movies, series, anime…" autocomplete="off" aria-label="Search catalogue" />
+        <button type="button" class="so-close" id="searchClose" aria-label="Close search">ESC</button>
+      </div>
+      <div class="so-chips" id="searchChips"></div>
+      <div class="so-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Info dialog -->
+  <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="info-card">
+      <button type="button" class="info-close" data-close-dialog="infoDialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="info-art" id="infoArt"><div class="info-art-shade"></div><span class="info-kicker" id="infoKicker">Niva Original</span></div>
+      <div class="info-body">
+        <h2 id="infoTitle">Title</h2>
+        <p class="info-meta" id="infoMeta"></p>
+        <p class="info-desc" id="infoDesc"></p>
+        <div class="info-actions">
+          <button type="button" class="btn-primary" id="infoPlay"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>Play</button>
+          <button type="button" class="btn-dark" id="infoSave" aria-pressed="false">＋ My List</button>
+          <button type="button" class="btn-dark" data-close-dialog="infoDialog">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Watch dialog -->
+  <dialog class="watch-dialog" id="watchDialog" aria-labelledby="watchTitle">
+    <div class="watch-shell">
+      <div class="watch-screen" id="watchScreen">
+        <div class="watch-art" id="watchArt"></div>
+        <div class="watch-shade"></div>
+        <button type="button" class="watch-close" data-close-watch aria-label="Close player">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+        <div class="watch-center">
+          <button type="button" class="watch-big" id="watchBig" aria-label="Pause">
+            <svg class="ic-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+        </div>
+        <div class="watch-meta">
+          <span class="watch-badge">Now Playing</span>
+          <h2 id="watchTitle">Title</h2>
+          <p id="watchSub"></p>
+        </div>
+        <div class="watch-controls">
+          <button type="button" class="w-icon" id="watchToggle" aria-label="Play or pause">
+            <svg class="ic-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button type="button" class="w-icon" id="watchMute" aria-label="Mute">
+            <svg class="ic-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>
+            <svg class="ic-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+          </button>
+          <span class="w-time" id="watchTime">0:00</span>
+          <input type="range" class="w-seek" id="watchSeek" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+          <span class="w-time" id="watchDur">0:00</span>
+          <button type="button" class="w-icon w-text" id="watchSpeed" aria-label="Playback speed">1x</button>
+          <button type="button" class="w-icon" id="watchFull" aria-label="Toggle fullscreen">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5M16 3h5v5M21 16v5h-5M3 16v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- All-items dialog (See All) -->
+  <dialog class="info-dialog all-dialog" id="allDialog" aria-labelledby="allTitle">
+    <div class="all-card">
+      <button type="button" class="info-close" data-close-dialog="allDialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <p class="all-kicker" id="allKicker">Browse</p>
+      <h2 id="allTitle">All titles</h2>
+      <div class="all-grid" id="allGrid"></div>
+    </div>
+  </dialog>
+
+  <!-- Settings dialog (profile + studio sections) -->
+  <dialog class="info-dialog settings-dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <div class="settings-card">
+      <button type="button" class="info-close" data-close-dialog="settingsDialog" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <span class="all-kicker" id="settingsKicker">Settings</span>
+      <h2 id="settingsTitle">Settings</h2>
+      <p class="settings-sub" id="settingsSub"></p>
+      <div class="settings-body" id="settingsBody"></div>
+      <div class="hub-actions" id="settingsActions"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

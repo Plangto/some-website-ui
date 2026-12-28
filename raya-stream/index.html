@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#dff3e8">
+  <title>Raya and the Last Dragon — Stream</title>
+  <meta name="description" content="A lush streaming homepage featuring Raya and the Last Dragon, a movie rail and a TV Shows library.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2313262a'/%3E%3Cpath d='M16 5c4 5 7 8.5 7 13a7 7 0 0 1-14 0c0-4.5 3-8 7-13Z' fill='%232fe0a8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="frame">
+    <span class="dots dots-tr" aria-hidden="true"></span>
+    <span class="dots dots-bl" aria-hidden="true"></span>
+
+    <div class="app-card" id="appCard">
+      <main class="app-main">
+      <section class="hero" id="home" aria-label="Featured title">
+        <div class="hero-art" aria-hidden="true"></div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <header class="nav">
+          <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <a class="brand-mini" href="#home" aria-label="Raya Stream home">Raya<span>Stream</span></a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <button type="button" data-view="home" class="is-active" aria-current="page">Home</button>
+            <button type="button" data-view="movies">Movies</button>
+            <button type="button" data-view="tv">TV Shows</button>
+            <button type="button" data-view="library">My Library</button>
+          </nav>
+
+          <div class="nav-right">
+            <form class="search" id="searchForm" role="search">
+              <button class="search-toggle" id="searchToggle" type="button" aria-label="Open search" aria-expanded="false" aria-controls="searchInput">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              </button>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Search" autocomplete="off" aria-label="Search movies and shows" />
+              <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+            </form>
+            <button class="avatar-btn" id="avatarBtn" type="button" aria-label="Profile" aria-haspopup="menu" aria-expanded="false" aria-controls="profilePop">
+              <img src="assets/img/avatar.png" alt="" />
+            </button>
+          </div>
+        </header>
+
+        <div class="search-results" id="searchResults" hidden role="group" aria-label="Search results"></div>
+
+        <div class="hero-content">
+          <div class="chips" role="group" aria-label="Filter by genre">
+            <button type="button" class="chip" data-genre="Animation" aria-pressed="false">Animation</button>
+            <button type="button" class="chip" data-genre="Action" aria-pressed="false">Action</button>
+            <button type="button" class="chip" data-genre="Adventure" aria-pressed="false">Adventure</button>
+          </div>
+
+          <div class="title-lockup">
+            <span class="disney" aria-hidden="true">Disney</span>
+            <h1><span class="raya-word">RAYA</span></h1>
+            <span class="subtitle">THE LAST DRAGON</span>
+          </div>
+
+          <p class="meta-line">
+            <span>A Disney Original Film</span>
+            <span class="match">98% Match</span>
+            <span>2021</span>
+          </p>
+
+          <div class="hero-actions">
+            <button class="play-btn" id="heroPlay" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+              Play now
+            </button>
+            <button class="heart-btn" id="heroHeart" type="button" aria-label="Add Raya and the Last Dragon to My Library" aria-pressed="false">
+              <svg class="heart-outline" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3 4.6 13a4.8 4.8 0 0 1 6.8-6.8l.6.6.6-.6A4.8 4.8 0 0 1 19.4 13L12 20.3Z"/></svg>
+              <svg class="heart-fill" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 20.3 4.6 13a4.8 4.8 0 0 1 6.8-6.8l.6.6.6-.6A4.8 4.8 0 0 1 19.4 13L12 20.3Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="movies" id="railSection" aria-labelledby="railTitle">
+        <div class="section-head">
+          <h2 id="railTitle">Movies</h2>
+        </div>
+        <div class="rail" id="rail"></div>
+        <div class="rail-empty" id="railEmpty" hidden>
+          <p id="railEmptyText">Nothing here yet.</p>
+          <button class="play-btn small" type="button" id="railEmptyBtn">Browse Movies</button>
+        </div>
+      </section>
+      </main>
+    </div>
+
+    <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" aria-hidden="true" inert>
+      <div class="drawer-head">
+        <span class="drawer-brand">Raya<span>Stream</span></span>
+        <button class="icon-btn" id="drawerClose" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <nav class="drawer-nav" aria-label="Mobile primary">
+        <button type="button" data-view="home" class="is-active" aria-current="page">Home</button>
+        <button type="button" data-view="movies">Movies</button>
+        <button type="button" data-view="tv">TV Shows</button>
+        <button type="button" data-view="library">My Library</button>
+      </nav>
+      <button class="drawer-profile" id="drawerProfile" type="button" aria-label="Open profile and account">
+        <img src="assets/img/avatar.png" alt="" />
+        <span class="dp-txt"><strong>Guest profile</strong><small>Kids · Safe mode</small></span>
+      </button>
+    </aside>
+    <div class="frame-scrim" id="frameScrim" aria-hidden="true"></div>
+
+    <div class="profile-pop" id="profilePop" role="menu" aria-labelledby="popTitle" hidden>
+      <p class="pop-title" id="popTitle">Switch profile</p>
+      <button type="button" class="pop-profile is-current" role="menuitem" data-profile="Guest" aria-current="true"><img src="assets/img/avatar.png" alt="" /><span><strong>Guest</strong><small>Kids · Safe mode</small></span></button>
+      <button type="button" class="pop-profile" role="menuitem" data-profile="Alex"><img src="assets/img/avatar.png" alt="" /><span><strong>Alex</strong><small>Adult profile</small></span></button>
+      <button type="button" class="pop-action" role="menuitem" id="popLibrary">Open My Library</button>
+      <button type="button" class="pop-action" role="menuitem" id="popSignOut">Sign out (demo)</button>
+    </div>
+  </div>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div class="detail-card">
+      <button class="icon-btn detail-close" id="detailClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="detail-player" id="detailPlayer">
+        <div class="detail-art" id="detailArt"></div>
+        <div class="detail-scrim"></div>
+        <button class="big-play" id="detailBigPlay" type="button" aria-label="Play">
+          <svg class="ic-play" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+          <svg class="ic-pause" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <div class="detail-controls">
+          <button class="ctrl-btn" id="detailToggle" type="button" aria-label="Play or pause">
+            <svg class="ic-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="ctrl-btn" id="detailMute" type="button" aria-label="Mute">
+            <svg class="ic-vol" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 6a9 9 0 0 1 0 12"/></svg>
+            <svg class="ic-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+          </button>
+          <span class="c-time" id="detailTime">0:00</span>
+          <input class="c-seek" id="detailSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+          <span class="c-time" id="detailDur">1:47:00</span>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-main">
+          <span class="pill" id="detailKicker">Disney Original Film</span>
+          <h2 id="detailTitle">Raya and the Last Dragon</h2>
+          <p class="detail-meta" id="detailMeta">2021 · 1h 47m · Animation, Action, Adventure</p>
+          <p class="detail-desc" id="detailDesc"></p>
+          <p class="detail-demo">Demo player — playback is simulated; no video source or service is connected.</p>
+        </div>
+        <div class="detail-actions">
+          <button class="play-btn" id="detailPlay" type="button">▶ Play</button>
+          <button class="lib-btn" id="detailLib" type="button">＋ My Library</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Account sheet (Profile · Sign out) -->
+  <dialog class="sheet-dialog" id="sheetDialog" aria-labelledby="sheetTitle">
+    <div class="sheet-card">
+      <button class="icon-btn sheet-close" id="sheetClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="sheet-head">
+        <span class="pill" id="sheetKicker">Account</span>
+        <h2 id="sheetTitle">Profile</h2>
+        <p class="sheet-sub" id="sheetSub"></p>
+      </div>
+      <div class="sheet-body" id="sheetBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

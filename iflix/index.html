@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07080d">
+  <title>iFlix — Stream Movies &amp; Series</title>
+  <meta name="description" content="iFlix streaming dashboard — continue watching, trending titles and a cinematic hero.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314151f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='18' font-weight='800' fill='%23ff3b4e' text-anchor='middle'%3EiF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+
+  <div class="app" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Sidebar navigation" inert>
+      <div class="side-top">
+        <a class="logo" href="#" aria-label="iFlix home">iFlix<span>.</span></a>
+        <button class="icon-btn side-close" id="sideClose" type="button" aria-label="Close menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="side-nav" aria-label="Main">
+        <p class="side-label">Menu</p>
+        <button class="side-link is-active" type="button" data-nav="home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2 3 10.6V21h6.2v-6.2h5.6V21H21V10.6L12 3.2Z"/></svg>
+          <span>Home</span><i aria-hidden="true"></i>
+        </button>
+        <button class="side-link" type="button" data-nav="discover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+          <span>Discover</span><i aria-hidden="true"></i>
+        </button>
+        <button class="side-link" type="button" data-nav="coming">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Coming Soon</span><i aria-hidden="true"></i>
+        </button>
+
+        <div class="side-divider"></div>
+        <p class="side-label">Library</p>
+        <button class="side-link" type="button" data-nav="mylist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          <span>My List</span><i aria-hidden="true"></i>
+        </button>
+        <button class="side-link" type="button" data-nav="recent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>Recent</span><i aria-hidden="true"></i>
+        </button>
+        <button class="side-link" type="button" data-nav="downloads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5L16.5 11"/><path d="M5 19h14"/></svg>
+          <span>Downloads</span><i aria-hidden="true"></i>
+        </button>
+
+        <div class="side-divider"></div>
+        <button class="side-link" type="button" data-nav="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 8.96 4.6 1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V10a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></svg>
+          <span>Settings</span><i aria-hidden="true"></i>
+        </button>
+        <button class="side-link" type="button" data-nav="help">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.9.7c0 1.7-2.5 2.1-2.5 3.6"/><path d="M12 17h.01"/></svg>
+          <span>Help</span><i aria-hidden="true"></i>
+        </button>
+      </nav>
+
+      <button class="side-link logout" type="button" data-nav="logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="m15 16 4-4-4-4"/><path d="M19 12H9"/></svg>
+        <span>Logout</span>
+      </button>
+    </aside>
+
+    <div class="scrim" id="sideScrim" aria-hidden="true"></div>
+
+    <main class="main">
+      <section class="hero" id="hero" aria-label="Featured title">
+        <div class="hero-art" id="heroArt" role="img" aria-label="The Witcher artwork"></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+
+        <header class="topbar">
+          <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <button class="icon-btn top-back" type="button" id="topBack" aria-label="Back">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+
+          <label class="search" for="searchInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="searchInput" type="search" placeholder="Search" autocomplete="off" aria-label="Search titles" />
+            <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+          </label>
+
+          <nav class="top-links" aria-label="Categories">
+            <button type="button" data-type="movie" aria-pressed="false">Movies</button>
+            <button type="button" data-type="tv" aria-pressed="false">TV-Shows</button>
+            <button type="button" data-type="series" aria-pressed="false">Series</button>
+          </nav>
+
+          <div class="top-actions">
+            <button class="icon-btn top-icon bell" id="bellBtn" type="button" aria-label="Notifications" aria-haspopup="dialog" aria-expanded="false" aria-controls="popover">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+              <span class="dot" aria-hidden="true"></span>
+            </button>
+            <button class="avatar" id="avatarBtn" type="button" aria-label="Account menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="popover">
+              <img src="assets/img/avatar.jpg" alt="" />
+            </button>
+          </div>
+        </header>
+
+        <div class="hero-content" id="heroPanel" role="tabpanel" aria-labelledby="heroTab-0">
+          <h1 id="heroTitle">The Witcher</h1>
+          <p id="heroDesc">The witcher, a mutated monster hunter, struggles to find his place in a world in which people often prove more wicked than beasts.</p>
+          <div class="hero-actions">
+            <button class="btn-play" id="heroPlay" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></svg>
+              <span>Play Now</span>
+            </button>
+            <button class="round-btn" id="heroAdd" type="button" aria-label="Add to My List" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="round-btn" id="heroLike" type="button" aria-label="Like this title" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v10H4V10h3Zm0 10h9.2a2 2 0 0 0 2-1.6l1.1-6A2 2 0 0 0 17.3 10H13l.6-3.2A2 2 0 0 0 11.7 4L7 10"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-controls">
+          <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured titles"></div>
+          <button class="hero-pause" id="heroPause" type="button" aria-label="Pause featured titles rotation">
+            <svg class="pause-ic" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            <svg class="play-ic" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="row" id="rowContinue" aria-labelledby="continueTitle">
+        <h2 id="continueTitle">Continue Watching</h2>
+        <div class="rail" id="railContinue"></div>
+      </section>
+
+      <section class="row" id="rowTrending" aria-labelledby="trendingTitle">
+        <h2 id="trendingTitle">Trending Now</h2>
+        <div class="rail" id="railTrending"></div>
+      </section>
+
+      <p class="empty-note" id="emptyNote" hidden>No titles match your filters. <button type="button" id="resetFilters">Reset filters</button></p>
+    </main>
+  </div>
+
+  <!-- Notifications / account popover -->
+  <div class="popover" id="popover" role="dialog" aria-label="Popover" tabindex="-1" hidden></div>
+
+  <!-- Video player modal -->
+  <dialog class="player-dialog" id="playerDialog" aria-labelledby="playerTitle">
+    <div class="player-shell">
+      <button class="icon-btn player-close" id="playerClose" type="button" aria-label="Close player">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="player-screen" id="playerScreen">
+        <div class="player-art" id="playerArt"></div>
+        <div class="player-scrim"></div>
+        <div class="player-center">
+          <button class="player-big" id="playerBig" type="button" aria-label="Play">
+            <svg class="ic-play" viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+        </div>
+        <div class="player-meta">
+          <span class="player-badge">Now Playing · Demo</span>
+          <h2 id="playerTitle">The Witcher</h2>
+          <p id="playerSub">S1 · E1 · 1h 02m</p>
+        </div>
+        <div class="player-controls">
+          <button class="icon-btn" id="playerToggle" type="button" aria-label="Play or pause">
+            <svg class="ic-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg class="ic-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <button class="icon-btn" id="playerMute" type="button" aria-label="Mute">
+            <svg class="ic-vol" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.3 6a9 9 0 0 1 0 12"/></svg>
+            <svg class="ic-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>
+          </button>
+          <span class="p-time" id="playerTime">0:00</span>
+          <input class="p-seek" id="playerSeek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek" />
+          <span class="p-time" id="playerDur">1:42:00</span>
+          <span class="p-live" id="playerState">Paused</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="info-dialog" id="infoDialog" aria-labelledby="infoTitle">
+    <div class="info-card">
+      <button class="icon-btn info-close" id="infoClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="info-art" id="infoArt"></div>
+      <div class="info-body">
+        <span class="player-badge" id="infoKicker">iFlix Original</span>
+        <h2 id="infoTitle">Title</h2>
+        <p id="infoText"></p>
+        <div class="info-actions">
+          <button class="btn-play" id="infoPlay" type="button">Play Now</button>
+          <button class="btn-ghost" id="infoAdd" type="button">+ My List</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Generic in-site panel (Settings, Help &amp; Support, My List, Recent, Downloads, Discover, Coming Soon, Profile) -->
+  <dialog class="panel-dialog" id="panelDialog" aria-labelledby="panelTitle">
+    <div class="panel-card">
+      <button class="icon-btn info-close" id="panelClose" type="button" aria-label="Close panel">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="panel-head">
+        <span class="player-badge" id="panelKicker">iFlix</span>
+        <h2 id="panelTitle">Panel</h2>
+        <p class="panel-sub" id="panelSub"></p>
+      </div>
+      <div class="panel-body" id="panelBody"></div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>

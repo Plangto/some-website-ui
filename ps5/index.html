@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f111a">
+  <title>PlayStation 5 — Home Dashboard</title>
+  <meta name="description" content="A recreated PS5 home dashboard — browse your games library, open game hubs, control center and more.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0e1a'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='16' font-weight='700' fill='%23fff' text-anchor='middle'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+  <div class="ps-stage" id="psStage">
+    <div class="ps-bg" id="psBg" aria-hidden="true"></div>
+    <div class="ps-shade" aria-hidden="true"></div>
+    <div class="ps-grain" aria-hidden="true"></div>
+
+    <header class="ps-top">
+      <h1 class="sr-only">PlayStation 5 home dashboard</h1>
+      <div class="ps-top-left">
+        <span class="ps-clock" id="psClock">21:35</span>
+        <svg class="ps-wifi" viewBox="0 0 16 12" width="13" height="10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M1.5 4.3a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0M6.5 9.6a2.3 2.3 0 0 1 3 0"/></svg>
+      </div>
+
+      <div class="ps-top-center" aria-hidden="true">
+        <span class="ps-mark">PS</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 20h8M12 17v3"/></svg>
+        <span class="ps-mark-dot"></span>
+      </div>
+
+      <div class="ps-top-right">
+        <button class="ps-icon" id="bellBtn" type="button" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10.3 21a2 2 0 0 0 3.4 0"/></svg>
+          <span class="ps-badge" id="notifBadge">12</span>
+        </button>
+        <button class="ps-icon" id="friendsBtn" type="button" aria-label="Friends" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 19v-1.5a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4V19"/><circle cx="9.5" cy="7.5" r="3.2"/><path d="M17 11a3 3 0 0 0 0-6M21 19v-1.5a4 4 0 0 0-3-3.8"/></svg>
+          <span class="ps-badge subtle" id="friendsBadge">0</span>
+        </button>
+        <span class="ps-plus" aria-hidden="true">+</span>
+        <button class="ps-user" id="userBtn" type="button" aria-haspopup="true" aria-expanded="false">
+          <img src="assets/img/avatar.jpg" alt="" />
+          <span class="ps-user-text"><strong>FallingSlickman</strong><small><svg class="mini-trophy" viewBox="0 0 24 24" width="10" height="10" fill="currentColor" aria-hidden="true"><path d="M5 4h14v2h3v3a4 4 0 0 1-4 4h-.4A6 6 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6 6 0 0 1 6.4 13H6a4 4 0 0 1-4-4V6h3V4Zm0 4H4v1a2 2 0 0 0 1 1.7V8Zm14 0v2.7A2 2 0 0 0 20 9V8h-1Z"/></svg> 14 · Online</small></span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="ps-cats" id="psCats" aria-label="Game categories">
+      <span class="ps-bump" aria-hidden="true">L1</span>
+      <button type="button" data-cat="ALL" class="is-active" aria-pressed="true">ALL</button>
+      <button type="button" data-cat="RACING" aria-pressed="false">RACING</button>
+      <button type="button" data-cat="ROLEPLAYING" aria-pressed="false">ROLEPLAYING</button>
+      <button type="button" data-cat="SPORTS" aria-pressed="false">SPORTS</button>
+      <button type="button" data-cat="ONLINE" aria-pressed="false">ONLINE</button>
+      <button type="button" data-cat="SHOOTER" aria-pressed="false">SHOOTER</button>
+      <button type="button" data-cat="FAMILY" aria-pressed="false">FAMILY</button>
+      <span class="ps-bump" aria-hidden="true">R1</span>
+    </nav>
+
+    <div class="ps-rail-wrap">
+      <div class="ps-rail" id="psRail" role="listbox" aria-label="Your games"></div>
+      <p class="ps-caption" id="psCaption" aria-live="polite"></p>
+    </div>
+
+    <footer class="ps-hints" aria-hidden="true">
+      <span><i class="glyph tri"></i> OPTIONS</span>
+      <span><i class="glyph tri"></i> TOP MENU</span>
+      <span><i class="glyph sq"></i> DETAILS</span>
+      <span><i class="glyph x"></i> PLAY</span>
+      <span class="hint-back"><i class="glyph cir"></i> BACK</span>
+    </footer>
+    <p class="ps-empty" id="psEmpty" hidden>No games in this category yet.</p>
+
+    <nav class="ps-touchbar" aria-label="Console actions">
+      <button type="button" id="touchTop"><i class="glyph tri"></i><span>Top Menu</span></button>
+      <button type="button" id="touchDetails"><i class="glyph sq"></i><span>Details</span></button>
+      <button type="button" id="touchPlay" class="primary"><i class="glyph x"></i><span>Play</span></button>
+    </nav>
+
+    <!-- Details side panel -->
+    <aside class="ps-details" id="psDetails" aria-label="Game details" aria-hidden="true" inert>
+      <div class="pd-head">
+        <span class="pd-kicker">Game details</span>
+        <button class="ps-icon pd-close" id="detailsClose" type="button" aria-label="Close details">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pd-art"><img id="detailsArt" src="assets/img/tile-tlou2.jpg" alt="" /></div>
+      <h2 id="detailsTitle">The Last of Us Part II</h2>
+      <p class="pd-meta" id="detailsMeta"></p>
+      <div class="pd-stats" id="detailsStats"></div>
+      <div class="pd-actions">
+        <button class="ps-btn primary" id="detailsPlay" type="button">▶ Play</button>
+        <button class="ps-btn" id="detailsHub" type="button">Game hub</button>
+      </div>
+    </aside>
+
+    <!-- Control center -->
+    <section class="ps-quick" id="psQuick" aria-label="Control centre" aria-hidden="true" inert>
+      <div class="pq-head">
+        <span>Control Centre</span>
+        <button class="ps-icon" id="quickClose" type="button" aria-label="Close control centre">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="pq-grid">
+        <button class="pq-card is-wide" id="pqHome" type="button"><span class="pq-ico">⌂</span><span><strong>Home</strong><small>Return to your dashboard</small></span></button>
+        <button class="pq-card" id="pqSwitcher" type="button"><span class="pq-ico">▣</span><span><strong>Switcher</strong><small id="pqSwitcherSub">The Last of Us Part II</small></span></button>
+        <button class="pq-card" id="pqDownloads" type="button"><span class="pq-ico">↓</span><span><strong>Downloads</strong><small>EA Sports FC 26 · 64%</small></span></button>
+        <button class="pq-card" id="pqMusic" type="button" aria-pressed="false"><span class="pq-ico">♫</span><span><strong>Music</strong><small id="pqMusicSub">Paused</small></span></button>
+        <button class="pq-card" id="pqProfile" type="button"><span class="pq-ico">◉</span><span><strong>Profile</strong><small>FallingSlickman</small></span></button>
+        <button class="pq-card" id="pqPower" type="button"><span class="pq-ico">⏻</span><span><strong>Power</strong><small>Turn off PS5</small></span></button>
+      </div>
+      <p class="pq-hint">Tip: use ← → to move between games, Enter to open, <kbd>T</kbd> for Top Menu, <kbd>D</kbd> for Details.</p>
+    </section>
+
+    <!-- Popover for bell/friends/user -->
+    <div class="ps-pop" id="psPop" hidden></div>
+
+    <!-- Launch overlay -->
+    <div class="ps-launch" id="launchOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="launchTitle">
+      <div class="pl-bg" id="launchBg" aria-hidden="true"></div>
+      <div class="pl-content">
+        <img class="pl-tile" id="launchTile" src="assets/img/tile-tlou2.jpg" alt="" />
+        <h2 id="launchTitle">The Last of Us Part II</h2>
+        <div class="pl-spinner" id="launchSpinner" aria-hidden="true"></div>
+        <p class="pl-status" id="launchStatus" role="status">Launching…</p>
+        <button class="ps-btn primary pl-quit" id="launchQuit" type="button"><i class="glyph cir"></i> Quit to home</button>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <!-- Game hub dialog -->
+  <dialog class="hub-dialog" id="hubDialog" aria-labelledby="hubTitle">
+    <div class="hub-card">
+      <button class="ps-icon hub-close" id="hubClose" type="button" aria-label="Close game hub">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="hub-hero" id="hubHero">
+        <div class="hub-hero-shade"></div>
+        <div class="hub-hero-text">
+          <span class="hub-kicker" id="hubKicker">PS5 · Installed</span>
+          <h2 id="hubTitle">The Last of Us Part II</h2>
+          <div class="hub-chips" id="hubChips"></div>
+        </div>
+      </div>
+      <div class="hub-body">
+        <div class="hub-progress">
+          <div class="hub-prog-head"><span id="hubProgLabel">Trophies</span><strong id="hubProgValue">12 / 31</strong></div>
+          <div class="hub-bar"><span id="hubBarFill" style="width: 39%"></span></div>
+        </div>
+        <p class="hub-desc" id="hubDesc"></p>
+        <div class="hub-more" id="hubMore" hidden>
+          <div class="hub-info-grid" id="hubInfoGrid"></div>
+        </div>
+        <div class="hub-actions">
+          <button class="ps-btn primary" id="hubPlay" type="button">▶ Play</button>
+          <button class="ps-btn" id="hubDetailsBtn" type="button">▢ Details</button>
+          <button class="ps-btn" id="hubCloseBtn" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Store dialog -->
+  <dialog class="hub-dialog" id="storeDialog" aria-labelledby="storeTitle">
+    <div class="hub-card store-card">
+      <button class="ps-icon hub-close" id="storeClose" type="button" aria-label="Close store">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="hub-hero store-hero">
+        <div class="hub-hero-shade"></div>
+        <div class="hub-hero-text">
+          <span class="hub-kicker">PlayStation Store</span>
+          <h2 id="storeTitle">Deals of the week</h2>
+          <div class="hub-chips"><span>Up to 70% off</span><span>Ends Sunday</span></div>
+        </div>
+      </div>
+      <div class="hub-body">
+        <div class="store-cart" id="storeCart"></div>
+        <div class="store-list" id="storeList"></div>
+        <div class="hub-actions">
+          <button class="ps-btn primary" id="storeDone" type="button">Done</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Panel dialog (profile / trophies / downloads / power / sign out / friends) -->
+  <dialog class="hub-dialog" id="panelDialog" aria-labelledby="panelTitle">
+    <div class="hub-card panel-card">
+      <button class="ps-icon hub-close" id="panelClose" type="button" aria-label="Close panel">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="panel-body">
+        <span class="hub-kicker" id="panelKicker">PS5</span>
+        <h2 id="panelTitle"></h2>
+        <div id="panelContent"></div>
+        <div class="hub-actions" id="panelActions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <script src="app.js"></script>
+</body>
+</html>
